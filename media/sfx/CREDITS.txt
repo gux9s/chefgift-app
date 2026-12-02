@@ -1,0 +1,7 @@
+Kenney Vleugels, “51 UI sound effects (buttons, switches and clicks)” (CC0)
+https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
+Adapted as tick, tick-alt, latch, impact and sweep.
+
+syncopika, “Coin Sounds” (CC0)
+https://opengameart.org/content/coin-sounds
+Excerpted as coin and coins.

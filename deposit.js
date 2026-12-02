@@ -4,25 +4,25 @@ const depositPage=(modal=false)=>`<div class="deposit-page">
  <div class="deposit-head">${modal
   ? '<h2 id="deposit-dialog-title">Пополнение</h2><button type="button" class="deposit-close" aria-label="Закрыть пополнение" autofocus>'+icon('close')+'</button>'
   : '<a href="#profile" aria-label="Назад в профиль">'+backGlyph+'</a><h1>Пополнение</h1>'}</div>
- <section class="profile-card deposit-form-card" aria-label="Депозит TON">
+ <section class="profile-card deposit-form-card" aria-label="Депозит GRAM">
   <div class="deposit-wallet-row"><span>TON-кошелёк</span><span id="deposit-network" hidden></span></div>
   <button type="button" id="deposit-wallet" disabled>${icon('wallet')}<span id="deposit-wallet-label">Подключить кошелёк</span></button>
   <form id="deposit-form">
-   <label class="sr-only" for="deposit-amount">Сумма депозита в TON</label>
-   <div class="deposit-amount"><input id="deposit-amount" type="text" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="0" required disabled><span>TON</span></div>
+   <label class="sr-only" for="deposit-amount">Сумма депозита в GRAM</label>
+   <div class="deposit-amount"><input id="deposit-amount" type="text" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="0" required disabled><span>GRAM</span></div>
    <div class="deposit-presets" role="group" aria-label="Быстрый выбор суммы">
-    ${['1','5','10','25'].map(value=>'<button type="button" data-deposit-amount="'+value+'" aria-label="'+value+' TON" aria-pressed="false" disabled>'+coin(value)+'</button>').join('')}
+    ${['1','5','10','25'].map(value=>'<button type="button" data-deposit-amount="'+value+'" aria-label="'+value+' GRAM" aria-pressed="false" disabled>'+coin(value)+'</button>').join('')}
    </div>
    <button type="submit" class="cta goldbtn" id="deposit-send" disabled>Депозит</button>
   </form>
   <p class="deposit-status" id="deposit-status" role="status">Загружаем настройки TON…</p>
-  <p class="deposit-rate" id="deposit-rate" hidden>1 TON = 1 GRAM · зачисляется на баланс после подтверждения</p>
+  <p class="deposit-rate" id="deposit-rate" hidden>Средства зачисляются на баланс после подтверждения</p>
   <p class="deposit-unlock" id="deposit-unlock" hidden></p>
  </section>
  <details class="profile-card deposit-history" id="deposit-history-card">
   <summary><span>История депозитов</span><strong id="deposit-total" aria-label="Подтверждено">—</strong></summary>
   <ol class="history-list" id="deposit-history"></ol><p id="deposit-empty">Депозитов пока нет.</p>
-  <p class="deposit-history-note">Подтверждённый депозит зачисляется на игровой баланс по курсу 1 TON = 1 GRAM.</p>
+  <p class="deposit-history-note">Подтверждённый депозит зачисляется на баланс GRAM.</p>
  </details>
  ${tiktokMode?'<button type="button" class="cta outline" data-demo-balance>Настроить демобаланс GRAM</button>':''}
 </div>`;
@@ -85,14 +85,14 @@ function depositNano(text){
 function depositFormat(nano){
  const value=BigInt(nano);
  const fraction=String(value%1_000_000_000n).padStart(9,'0').replace(/0+$/,'');
- return (value/1_000_000_000n).toLocaleString('ru')+(fraction?','+fraction:'')+' TON';
+ return (value/1_000_000_000n).toLocaleString('ru')+(fraction?','+fraction:'')+' GRAM';
 }
 function paintDeposit(){
  const page=depositFields();
  if(!page)return;
  const account=depositWallet?.account;
  const ready=Boolean(depositConfig?.enabled&&telegramDepositData());
- const accepted=ready&&account?.chain===depositConfig.chain;
+ const accepted=ready&&depositConfig.acceptingDeposits!==false&&account?.chain===depositConfig.chain;
  const button=page.querySelector('#deposit-wallet');
  button.disabled=(!ready&&!account)||depositBusy||depositWalletBusy;
  page.querySelector('#deposit-wallet-label').textContent=account?account.address.slice(0,8)+'…'+account.address.slice(-6)+' · Отключить':'Подключить кошелёк';
@@ -151,7 +151,11 @@ async function checkDeposit(id,automatic=false){
   if(result.status==='confirmed'){
    if(depositPollId===id)depositPollId=null;
    depositStatus('Подтверждено: '+depositFormat(result.amount)+' зачислено на баланс GRAM.');
-   if(gameOnline()&&gameMode==='standard')try{applyGameState(await gameHttp('game/standard'));}catch{}
+   if(gameOnline()&&gameMode==='standard'&&!gameBusy)try{
+    const revision=gameStateRevision;
+    const fresh=await gameHttp('game/standard');
+    if(gameMode==='standard'&&!gameBusy&&revision===gameStateRevision)applyGameState(fresh);
+   }catch{}
   }else if(!automatic)depositStatus('Перевод ещё не найден. Если вы отправили TON, повторите проверку через несколько секунд.');
  }catch(error){if(!automatic)depositStatus(error.message);}
  finally{scheduleDepositCheck();}
@@ -165,6 +169,7 @@ async function initDepositPage(){
   if(!depositConfig.enabled)return depositStatus('Приём TON ещё не настроен.');
   if(!telegramDepositData())return depositStatus('Для депозита откройте ChefGift из Telegram.');
   await refreshDeposits();
+  if(depositConfig.acceptingDeposits===false){scheduleDepositCheck();return depositStatus('Новые депозиты временно недоступны.');}
   await getDepositWallet();
   if(!depositWallet.connected)depositStatus('Подключите кошелёк, чтобы отправить TON.');
   else if(depositWallet.account?.chain!==depositConfig.chain&&depositWallet.account)
@@ -229,10 +234,10 @@ document.addEventListener('submit',async e=>{
  if(e.target.id!=='deposit-form')return;
  e.preventDefault();
  const account=depositWallet?.account;
- if(depositBusy||!account||account.chain!==depositConfig?.chain)return;
+ if(depositBusy||!account||depositConfig?.acceptingDeposits===false||account.chain!==depositConfig?.chain)return;
  const amount=depositNano(e.target.querySelector('input').value);
  if(amount===null||amount<10_000_000n||amount>1_000_000_000_000n)
-  return depositStatus('Введите сумму от 0,01 до 1 000 TON.');
+  return depositStatus('Введите сумму от 0,01 до 1 000 GRAM.');
  depositBusy=true;
  paintDeposit();
  try{

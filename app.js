@@ -9,7 +9,7 @@ const coin=(amt='')=>'<span class="amount"><span class="coin">'+icon('gram')+'</
 const avatar=()=>art('avatar','avatar',true);
 const preview=(text,cls='')=>'<button type="button" class="'+cls+'" disabled title="Недоступно в предпросмотре">'+text+'</button>';
 const sections=[['tournament','trophy','Турнир'],['cases','box','Кейсы'],['upgrade','boost','Апгрейд'],['tiktok','music','TikTok'],['profile','avatar','Профиль']];
-const cards=[['Фьюжн','case-fusion','0.1'],['Печка','case-oven','0.5'],['Клубничный','case-strawberry','1'],['Пекарня','case-bakery','2'],['Вулкан','case-volcano','4'],['Фарфор','case-gzhel','6'],['Деревенский','case-village','10'],['Неоновый Повар','case-neon-chef','15'],['Кухня Шефа','case-chef-kitchen','25']];
+const cards=[['Фьюжн','case-fusion','0.1'],['Печка','case-oven','0.5'],['Вишнёвый','case-strawberry','1'],['Пекарня','case-bakery','2'],['Вулкан','case-volcano','4'],['Фарфор','case-gzhel','6'],['Деревенский','case-village','10'],['Неоновый Повар','case-neon-chef','15'],['Кухня Шефа','case-chef-kitchen','25']];
 const winterCases=[
  ['Зимний подарок','case-winter-gift','0.2','webp'],
  ['Снежный дом','case-winter-lodge','2','webp'],
@@ -39,7 +39,7 @@ const freeCases=[
 ];
 const claimedFreeCases=new Set();
 const caseImage=([,key,,ext='svg'])=>'media/cases/'+key+'.'+ext;
-const CASE_TONES={'case-fusion':'96,150,255','case-oven':'255,140,64','case-strawberry':'255,98,166','case-bakery':'236,168,62','case-volcano':'255,96,40','case-gzhel':'70,128,255','case-village':'126,198,90','case-neon-chef':'184,84,255','case-chef-kitchen':'255,92,112','case-friday-obsidian':'162,103,255','case-friday-scarlet':'255,78,106','case-friday-gold':'250,184,72','case-newyear-popper':'194,131,255','case-newyear-chimes':'246,153,95','case-newyear-midnight':'251,196,86'};
+const CASE_TONES={'case-fusion':'96,150,255','case-oven':'255,140,64','case-strawberry':'255,98,166','case-bakery':'236,168,62','case-volcano':'255,96,40','case-gzhel':'70,128,255','case-village':'126,198,90','case-neon-chef':'184,84,255','case-chef-kitchen':'255,92,112','case-friday-obsidian':'162,103,255','case-friday-scarlet':'255,78,106','case-friday-gold':'250,184,72','case-newyear-popper':'255,112,36','case-newyear-chimes':'255,134,42','case-newyear-midnight':'255,156,52'};
 const caseCard=(card,fresh=false,eager=false)=>{
  const [name,key,localPrice]=card;
  const price=gameOnline()&&gameCatalog.cases[key]?String(gameCatalog.cases[key].price/100):localPrice;
@@ -50,7 +50,16 @@ const caseCard=(card,fresh=false,eager=false)=>{
  +'<a href="#opening" class="case-link" data-case="'+key+'" aria-label="Открыть кейс '+name+'"></a>'
  +(fresh?'<span class="new" aria-hidden="true">NEW</span>':'')+'</article>';
 };
-const banner=(mode='paid')=>'<aside class="banner '+(mode==='paid'?'':mode)+'">'+(mode==='free'?art('free-helmet','',true):'')+(mode==='upgrade'?art('pod-boost-v3'):'')+'<div><strong>'+(mode==='free'?'Бесплатный NFT Кейс':mode==='upgrade'?(tiktokMode?'ChefGift — поднимай до 8!':'ChefGift — поднимай X до ×8!'):'Вам нужно подписаться')+'</strong>'+(mode==='paid'?'<p>Новости, раздачи подарков, промокоды на бесплатные кейсы у нас в канале</p>':'')+'</div>'+((mode==='paid')?art('crystal'):'')+icon('chev')+'</aside>';
+const banner=(mode='paid')=>{
+ const link=mode==='free';
+ const tag=link?'a':'aside';
+ return '<'+tag+' class="banner '+(mode==='paid'?'':mode)+'"'
+  +(link?' href="#opening" data-case="case-free-gold"':'')+'>'
+  +(link?art('free-helmet','',true):'')+(mode==='upgrade'?art('pod-boost-v3'):'')
+  +'<div><strong>'+(link?'Бесплатный NFT Кейс':mode==='upgrade'?(tiktokMode?'ChefGift — поднимай до 8!':'ChefGift — поднимай X до ×8!'):'Вам нужно подписаться')+'</strong>'
+  +(mode==='paid'?'<p>Новости, раздачи подарков, промокоды на бесплатные кейсы у нас в канале</p>':'')+'</div>'
+  +(mode==='paid'?art('crystal'):'')+icon('chev')+'</'+tag+'>';
+};
 const giftSlugs=["algorithmcup","artisanbrick","astralshard","bdaycandle","berrybox","bigyear","blingbinky","bondedring","bowtie","bunnymuffin","candycane","chillflame","cloverpin","cookieheart","crystalball","cupidcharm","deskcalendar","diamondring","durovscap","durovsglasses","easteregg","electricskull","eternalcandle","eternalrose","evileye","faithamulet","finepen","flyingbroom","freshsocks","gemsignet","genielamp","gingercookie","hangingstar","happybrownie","heartlocket","heroichelmet","hexpot","hoarsehorse","holidaydrink","homemadecake","hypnolollipop","icecream","inputkey","instantramen","intelligencecup","iongem","ionicdryer","jackinthebox","jellybunny","jesterhat","jinglebells","jollychimp","joyfulbundle","khabibspapakha","kissedfrog","libertyfigure","lightsword","lolpop","lootbag","lovecandle","lovepotion","lowrider","luckylocket","lunarsnake","lushbouquet","madpumpkin","magicpotion","mightyarm","minioscar","miragelamp","moneypot","moodpack","moonpendant","moussecake","mythmask","nailbracelet","nekohelmet","partysparkler","perfumebottle","petsnake","plushpepe","poolfloat","preciouspeach","prettyposy","rarebird","recordplayer","resistancedog","restlessjar","sakuraflower","santahat","scaredcat","sharptongue","signetring","skullflower","skystilettos","sleighbell","snakebox","snoopcigar","snoopdogg","snowglobe","snowmittens","spicedwine","springbasket","spyagaric","starnotepad","stellarrocket","surgeboard","swagbag","swisswatch","tamagadget","timelessbook","tophat","toybear","trappedheart","ufcstrike","valentinebox","vicecream","victorymedal","vintagecigar","voodoodoll","westsidesign","whipcupcake","winterwreath","witchhat","xmasstocking"];
 // Floor prices in GRAM: Portals snapshot, 29 Nov 2026 (telegram_gifts_portals_floors.txt)
 const FLOORS={"plushpepe":6700,"algorithmcup":1690,"heartlocket":1600,"intelligencecup":1430,"resistancedog":520,"durovscap":423,"preciouspeach":298,"scaredcat":250,"heroichelmet":210,"hoarsehorse":174,"durovsglasses":156,"nailbracelet":156,"lootbag":155,"astralshard":154,"westsidesign":153,"mightyarm":145,"perfumebottle":95.89,"lowrider":95.59,"iongem":93.99,"artisanbrick":88.92,"gemsignet":80,"minioscar":79.4,"magicpotion":77.39,"swisswatch":74.08,"sharptongue":58.74,"kissedfrog":57.84,"bondedring":52.95,"vintagecigar":50.86,"voodoodoll":48.98,"nekohelmet":46.75,"diamondring":46.09,"toybear":43.5,"signetring":43,"genielamp":42.13,"electricskull":36.68,"eternalrose":34.54,"khabibspapakha":34.32,"blingbinky":33.62,"rarebird":32.9,"cupidcharm":28.13,"skystilettos":26.08,"ufcstrike":21.94,"trappedheart":20.97,"lovepotion":20,"ionicdryer":19.85,"snoopcigar":19.39,"luckylocket":17.12,"crystalball":16.32,"recordplayer":15.75,"valentinebox":15.71,"flyingbroom":15,"skullflower":14.59,"madpumpkin":13.99,"lovecandle":13.78,"sakuraflower":12.88,"jinglebells":12.62,"tophat":12.32,"hangingstar":11.95,"sleighbell":11.9,"berrybox":11.6,"jellybunny":11.53,"bunnymuffin":11.49,"evileye":10.88,"joyfulbundle":10.04,"snowmittens":10,"jollychimp":9.99,"mythmask":9.93,"finepen":9.92,"santahat":9.7,"snowglobe":9.39,"spyagaric":9,"surgeboard":8.52,"moonpendant":8.31,"lightsword":7.96,"inputkey":7.92,"faithamulet":7.72,"snoopdogg":7.46,"eternalcandle":7.46,"swagbag":7.4,"witchhat":7.39,"springbasket":7.38,"lushbouquet":7.28,"libertyfigure":7,"bowtie":7,"restlessjar":6.98,"deskcalendar":6.94,"cloverpin":6.8,"stellarrocket":6.68,"cookieheart":6.56,"gingercookie":6.5,"prettyposy":6.45,"spicedwine":6.35,"hexpot":6.3,"bdaycandle":6.29,"partysparkler":6.24,"winterwreath":6.22,"moussecake":6.18,"homemadecake":6.16,"starnotepad":6.13,"holidaydrink":6.1,"moneypot":6,"victorymedal":5.98,"freshsocks":5.94,"timelessbook":5.92,"jackinthebox":5.82,"hypnolollipop":5.8,"lolpop":5.78,"moodpack":5.76,"tamagadget":5.75,"jesterhat":5.74,"happybrownie":5.68,"petsnake":5.65,"candycane":5.59,"icecream":5.54,"easteregg":5.5,"snakebox":5.48,"instantramen":5.47,"bigyear":5.46,"chillflame":5.45,"xmasstocking":5.45,"whipcupcake":5.42,"lunarsnake":5.41,"miragelamp":5.4,"poolfloat":5.39,"vicecream":5.37};
@@ -97,17 +106,18 @@ const startSpin=async fast=>{
  if(caseEnded(curCase)){render(false);toast('Новогодняя ночь завершилась');return;}
  const stage=document.getElementById('case-stage');
  if(!stage)return;
- const [,,price]=curCard(),qty=Number(price)?Math.min(quantity,5):1,boosted=Number(price)>0&&tiktokBoostActive();
+ const [name,key,price]=curCard(),qty=Number(price)?Math.min(quantity,5):1,boosted=Number(price)>0&&tiktokBoostActive();
+ if(key==='case-free-gold'&&(!gameOnline()||gameMode!=='standard')){toast('FREE NFT доступен в обычном режиме ChefGift в Telegram.');return;}
  const cost=Number(price)*qty;
  if(!cost&&claimedFreeCases.has(curCase))return;
  if(cost>balance){toast('Недостаточно средств — нужно '+coin(fmtAmt(cost)));return;}
  spinning=true;
  let receipt=null;
  if(gameOnline()){
-  receipt=await gameAction('open',{key:curCase,quantity:qty,...(gameMode==='demo'?{boost:boosted}:{})});
+  receipt=await gameAction('open',{key,quantity:qty,...(gameMode==='demo'?{boost:boosted}:{})});
   if(!receipt){spinning=false;return;}
  }else{
-  if(!cost)claimedFreeCases.add(curCase);
+  if(!cost)claimedFreeCases.add(key);
   balance-=cost;syncBalance();
  }
  stage.closest('.op')?.classList.add('spinning');
@@ -116,12 +126,13 @@ const startSpin=async fast=>{
  setTimeout(()=>{
   stage.classList.remove('is-opening');stage.classList.add('has-roulette');
   stage.innerHTML='<div class="roulettes" data-q="'+qty+'">'+[...Array(qty)].map((_,i)=>'<div class="roulette" style="animation-delay:'+(i*60)+'ms"><div class="roulette-strip" id="rs-'+i+'"></div><i class="r-fx"></i><i class="roulette-pin"></i></div>').join('')+'</div>';
-  doSpin(stage,fast,qty,boosted,receipt);
+  doSpin(stage,fast,qty,boosted,receipt,{name,key,cost});
  },fast?220:620);
 };
-const doSpin=(stage,fast,qty,boosted,receipt)=>{
- if(receipt&&!stage.isConnected){spinning=false;return;}
- const items=caseLoot(),wins=[];
+const doSpin=(stage,fast,qty,boosted,receipt,box)=>{
+ const {key,name,cost}=box;
+ if(!stage.isConnected&&receipt){spinning=false;toast('Выигрыш сохранён. Проверьте профиль.');return;}
+ const items=caseLoot(key),wins=[];
  const premium=boosted?items.filter(item=>!item.coin).sort((a,b)=>b.v-a.v).slice(0,3):[];
  const pickPreview=makeStripPicker(items);
  const duration=fast?1500:5200,gap=fast?60:170;
@@ -158,9 +169,10 @@ const doSpin=(stage,fast,qty,boosted,receipt)=>{
     fx.stop();
     setTimeout(()=>{
      spinning=false;
-     const [name,,price]=curCard();
-     reveal={wins,total,name,qty,cost:Number(price)*qty,receipt:receipt?.id,locked:Boolean(receipt?.locked)&&prizeLocked(),held:(receipt?.held||0)/100};
-     if(document.body.dataset.page==='opening')showReveal();
+     reveal={wins,total,name,qty,cost,receipt:receipt?.id,locked:Boolean(receipt?.locked)&&prizeLocked(),held:(receipt?.held||0)/100,nftLocked:receipt?.case==='case-free-gold'||Boolean(receipt?.nftLocked)};
+     const nftGift=reveal.nftLocked&&serverInventory.find(gift=>gift.id===wins[0]?.id&&gift.nftLocked);
+     if(nftGift&&startNftUpgrade(nftGift))return;
+     if(document.body.dataset.page==='opening'&&curCase===key)showReveal();
      else{keepWins();reveal=null;toast('Выигрыш добавлен в инвентарь');}
     },fast?350:750);
    }
@@ -203,8 +215,32 @@ const cases=()=>{
   +caseGroup('friday','Чёрная пятница',fridayCases)+caseGroup('winter','Зимняя коллекция',winterCases)
   +caseGroup('gta','GTA VI',gtaCases)+caseGroup('classic','Классические кейсы',cards,{featured:true});
 };
-const player=(name,photo,score,extra='')=>'<div class="player">'+extra+(photo?art(photo):'<span class="initial">M</span>')+'<strong>'+name+'</strong><span class="score">'+score+' '+coin()+'</span></div>';
-const tournament=()=> '<div class="tourney"><img class="garland-img" src="media/garland-winter.webp" alt="" aria-hidden="true"><h1>Турнир по объёму</h1><p class="sub">Забусти как можно больше своих<br>подарков и выиграй в турнире.</p><div class="pool"><small>Призовой фонд</small><b>1 500 '+coin()+'</b></div><section class="podium" aria-label="Лидеры турнира"><img class="tree-img" src="media/tree-winter.webp" alt="" aria-hidden="true"><img class="podium-img" src="media/podium-winter.webp" alt="" aria-hidden="true"><div class="place second">'+player('florenceo',null,500)+'</div><div class="place first">'+player('Ch1ppa01','player-first',750,'<i class="santa" aria-hidden="true"></i>')+'</div><div class="place third">'+player('taya_tree','player-third',250)+'</div><div class="timer">'+[['1','Дней'],['14','Час.'],['07','Мин.'],['17','Сек.']].map(([n,label])=>'<div><b>'+n+'</b><small>'+label+'</small></div>').join('')+'</div></section><div class="board">'+[['anon_nom','player-fourth',150],['kriss777',null,120],['pepe_chef','player-third',95],['mama_oma',null,60]].map(([name,img,score],i)=>'<div class="row"><span class="rank">'+(i+4)+'</span>'+(img?art(img,'avatar'):'<span class="initial">'+name[0].toUpperCase()+'</span>')+'<div><b>'+name+'</b></div><span class="r-flake" aria-hidden="true">❄</span><span>'+score+' '+coin()+'</span></div>').join('')+'<div class="gap" aria-hidden="true">···</div><div class="row me"><span class="rank">42</span>'+avatar()+'<div><b>eheot</b><small>Ваше место</small></div><span class="r-flake" aria-hidden="true">❄</span><span>0 '+coin()+'</span></div></div></div>';
+const rankedPlayer=row=>row.me?'Вы':'Игрок '+row.position;
+const winterLeaders=[
+ [1,'first','player-first'],[2,'second',null],[3,'third','player-third']
+];
+function tournamentRanking(){
+ const leaders=winterLeaders.map(([position,place,portrait])=>{
+  const row=gameRanking.find(entry=>entry.position===position);
+  if(!row)return '';
+  const player=portrait?art(portrait,'',true):'<span class="initial" aria-hidden="true">'+position+'</span>';
+  return '<div class="place '+place+'" aria-label="'+position+' место"><div class="player">'
+   +(position===1?'<i class="santa" aria-hidden="true"></i>':'')+player+'<strong>'+rankedPlayer(row)+'</strong>'
+   +'<span class="score">'+gemAmt(Number(row.volume)/100)+'</span></div></div>';
+ }).join('');
+ const rows=gameRanking.filter(row=>row.position>3).map(row=>
+  '<div class="row'+(row.me?' me':'')+'"><span class="rank">'+row.position+'</span>'
+  +(row.position===4?art('player-fourth','avatar'):'<span class="initial" aria-hidden="true">❄</span>')
+  +'<div><b>'+rankedPlayer(row)+'</b>'+(row.me?'<small>Ваше место</small>':'')+'</div>'
+  +'<span class="r-flake" aria-hidden="true">❄</span>'+gemAmt(Number(row.volume)/100)+'</div>').join('');
+ return '<section class="podium'+(leaders?'':' empty-podium')+'" aria-label="Лидеры турнира">'
+  +art('tree-winter','tree-img',true)+art('podium-winter','podium-img',true)+leaders+'</section>'
+  +'<div class="board">'+(gameRanking.length?rows:'<p class="sub">'+
+   (gameOnline()?'Пока нет данных о ставках.':'Откройте ChefGift в Telegram, чтобы посмотреть рейтинг.')+'</p>')+'</div>';
+}
+const tournament=()=>'<section class="tourney live-board">'+art('garland-chefgift-winter','garland-img',true)
+ +'<h1>Лидерборд апгрейдов</h1><p class="sub">Сумма ставок за последние 7 дней</p>'
+ +'<div class="winter-ranking">'+tournamentRanking()+'</div></section>';
 
 const heartGlyph='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20.3S5 15.7 5 10.4a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 5.3-7 9.9-7 9.9Z"/></svg>';
 const ucols=[['#4a7be0','#2c4fa8'],['#d96a4a','#a83d2a'],['#e2a23c','#b06f1e'],['#2fae8f','#1d7a63'],['#8d5ce8','#5b32b6'],['#4a9fe0','#2a6fa8'],['#d95a8a','#a83660'],['#5ac06a','#2f8f3d'],['#e05a5a','#a82f2f']];
@@ -216,7 +252,7 @@ const MARKET_PAGE=6;
 const marketPages=list=>{let html='';for(let i=0;i<list.length;i+=MARKET_PAGE){html+='<div class="u-market-page">'+list.slice(i,i+MARKET_PAGE).map((s,j)=>uCard(s,i+j,FLOORS[s],true)).join('')+'</div>';}return html;};
 const marketSlider=(list,pages=marketPages)=>'<div class="u-market-slider" id="u-market-slider">'+pages(list)+'</div><div class="u-market-nav"><button type="button" class="u-mnav prev" data-market-prev aria-label="Предыдущие подарки">'+icon('chev')+'</button><span class="u-mpage" id="u-market-page">1 / '+Math.max(1,Math.ceil(list.length/MARKET_PAGE))+'</span><button type="button" class="u-mnav next" data-market-next aria-label="Следующие подарки">'+icon('chev')+'</button></div>';
 const marketGrid=()=>'<div class="u-market-note"><span>Цены Portals</span><time datetime="2026-11-29">'+FLOOR_DATE+'</time></div>'+marketSlider(upList())+'<p class="u-none" hidden>Ничего не найдено</p>';
-const mineGrid=()=>inventory.length?'<div class="u-grid owned">'+upOwned()+'</div>':'<div class="u-grid">'+LOOT['case-fusion'].items.map((sl,i)=>'<figure class="u-card" style="--c1:'+ucols[i%ucols.length][0]+';--c2:'+ucols[i%ucols.length][1]+'"><span class="badge">'+coin(fmtAmt(FLOORS[sl]||0))+'</span>'+art('gifts/'+sl)+'<figcaption>'+giftTitle(sl)+'</figcaption></figure>').join('')+'</div><div class="u-empty"><p>Пустой инвентарь? Купи подарки в магазине<br>или отправь их <b>@ChefRelayer</b>.</p><button type="button" class="u-send" data-invtab="market">Купить в магазине</button></div>';
+const mineGrid=()=>inventory.length?'<div class="u-grid owned">'+upOwned()+'</div>':'<div class="u-grid">'+LOOT['case-fusion'].items.map((sl,i)=>'<figure class="u-card" style="--c1:'+ucols[i%ucols.length][0]+';--c2:'+ucols[i%ucols.length][1]+'"><span class="badge">'+coin(fmtAmt(FLOORS[sl]||0))+'</span>'+art('gifts/'+sl)+'<figcaption>'+giftTitle(sl)+'</figcaption></figure>').join('')+'</div><div class="u-empty"><p>Пустой инвентарь? Купи подарки в магазине.</p><button type="button" class="u-send" data-invtab="market">Купить в магазине</button></div>';
 const syncBalance=()=>document.querySelectorAll('#top .top-right>.amount,.profile-balance>.amount').forEach(el=>{el.outerHTML=coin(balance.toFixed(2));});
 let toastTimer=null;const toast=text=>{let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.append(el);}el.innerHTML=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);};
 const buyGift=async slug=>{if(!gameGuard())return;const name=giftTitle(slug),price=FLOORS[slug];if(price>balance){toast('Недостаточно средств — нужно '+coin(fmtAmt(price)));return;}if(gameOnline()){if(!await gameAction('buy',{slug}))return;render(false);}else{balance-=price;inventory.push(slug);syncBalance();}toast('Куплено: '+name+' за '+coin(fmtAmt(price)));};
@@ -254,10 +290,9 @@ function refillCaseDrops(){
 }
 const uliveTile=(d,top=false,enter=false)=>{
  const [c1,c2,glow]=tierCols(d.v,d.s);
- const chance=!tiktokMode&&d.ch!==null?' · шанс '+d.ch+'%':'';
- const title=giftTitle(d.s)+(tiktokMode?'':' · '+fmtAmt(d.v)+' GRAM'+chance);
+ const title=giftTitle(d.s)+(tiktokMode?'':' · '+fmtAmt(d.v)+' GRAM');
  const price=tiktokMode?'':'<span class="ul-val"><span class="coin">'+icon('gram')+'</span>'+fmtAmt(d.v)+'</span>';
- return '<div class="ul-item'+(top?' top':'')+(enter?' enter':'')+'" data-ulid="'+d.id+'" data-slug="'+d.s+'" style="--c1:'+c1+';--c2:'+c2+';--glow:'+glow+'">'+(top?crownGlyph:'')+'<div class="ul-tile" title="'+title+'">'+price+'<img src="media/gifts/'+d.s+'.webp" alt="" decoding="async">'+(chance?'<span class="ul-ch">'+d.ch+'%</span>':'')+'</div><i class="ul-bar"></i></div>';
+ return '<div class="ul-item'+(top?' top':'')+(enter?' enter':'')+'" data-ulid="'+d.id+'" data-slug="'+d.s+'" style="--c1:'+c1+';--c2:'+c2+';--glow:'+glow+'">'+(top?crownGlyph:'')+'<div class="ul-tile" title="'+title+'">'+price+'<img src="media/gifts/'+d.s+'.webp" alt="" decoding="async">'+'</div><i class="ul-bar"></i></div>';
 };
 const uliveRow=(history,enterTop=false)=>{
  const [top,...gifts]=uliveGifts(history);
@@ -290,7 +325,7 @@ setInterval(()=>{
  const kind=document.querySelector('#ulive')?.dataset.feed;
  if(kind&&!document.hidden)uliveTick(kind);
 },3200);
-const upgrade=()=>uliveHtml()+art('logo','screen-logo')+'<div class="upgrade-controls"><div id="u-head">'+upHead()+'</div>'+upStakeRow()+'<div id="u-ctrl">'+upCtrl()+'</div></div><div class="upgrade-inventory">'+'<div class="u-seg2" role="tablist" aria-label="Режим апгрейда">'+[['stake','Мой инвентарь'],['target','Желаемые подарки']].map(([m,l])=>'<button type="button" role="tab" data-upmode="'+m+'" class="'+(upMode===m?'on':'')+'" aria-selected="'+(upMode===m)+'">'+l+'</button>').join('')+'</div>'+(upMode==='stake'?'<div class="u-seg3" role="tablist" aria-label="Подарки">'+'<button type="button" role="tab" data-invtab="mine" class="'+(invTab==='mine'?'on':'')+'" aria-selected="'+(invTab==='mine')+'">Мои подарки</button>'+'<button type="button" role="tab" data-invtab="market" class="'+(invTab==='market'?'on':'')+'" aria-selected="'+(invTab==='market')+'">Магазин</button>'+'</div>':'')+'<div class="u-tools"><button type="button" class="u-tool'+(upSort==='asc'?' asc':'')+'" id="u-sort" aria-label="Сортировка по цене: '+(upSort==='desc'?'сначала дорогие':'сначала дешёвые')+'">'+icon('sort')+'</button>'+(upMode==='target'||invTab==='market'?'<label class="u-search">'+icon('search')+'<input id="u-search" type="search" placeholder="Поиск..." aria-label="Поиск подарков"></label>':'<span class="u-search">'+icon('search')+'Поиск...</span>')+(upMode==='target'?'<span class="u-total" aria-label="Выбрано целей"><b>'+upTargets.length+'/'+UP_MAX_TARGETS+'</b></span>':invTab==='mine'?'<span class="u-total" aria-label="Всего подарков"><b>'+inventory.length+'</b><i class="hrt">'+heartGlyph+'</i></span>':'')+'</div>'+'<div class="u-inv">'+(upMode==='target'?upTargetGrid():invTab==='market'?marketGrid():mineGrid())+'</div></div>';
+const upgrade=()=>uliveHtml()+art('logo','screen-logo')+'<div class="upgrade-controls"><div id="u-head">'+upHead()+'</div>'+upStakeRow()+'<div id="u-ctrl">'+upCtrl()+'</div><div class="fair-entry">'+fairGuideButton('upgrade')+'</div></div><div class="upgrade-inventory">'+'<div class="u-seg2" role="tablist" aria-label="Режим апгрейда">'+[['stake','Мой инвентарь'],['target','Желаемые подарки']].map(([m,l])=>'<button type="button" role="tab" data-upmode="'+m+'" class="'+(upMode===m?'on':'')+'" aria-selected="'+(upMode===m)+'">'+l+'</button>').join('')+'</div>'+(upMode==='stake'?'<div class="u-seg3" role="tablist" aria-label="Подарки">'+'<button type="button" role="tab" data-invtab="mine" class="'+(invTab==='mine'?'on':'')+'" aria-selected="'+(invTab==='mine')+'">Мои подарки</button>'+'<button type="button" role="tab" data-invtab="market" class="'+(invTab==='market'?'on':'')+'" aria-selected="'+(invTab==='market')+'">Магазин</button>'+'</div>':'')+'<div class="u-tools"><button type="button" class="u-tool'+(upSort==='asc'?' asc':'')+'" id="u-sort" aria-label="Сортировка по цене: '+(upSort==='desc'?'сначала дорогие':'сначала дешёвые')+'">'+icon('sort')+'</button>'+(upMode==='target'||invTab==='market'?'<label class="u-search">'+icon('search')+'<input id="u-search" type="search" placeholder="Поиск..." aria-label="Поиск подарков"></label>':'<span class="u-search">'+icon('search')+'Поиск...</span>')+(upMode==='target'?'<span class="u-total" aria-label="Выбрано целей"><b>'+upTargets.length+'/'+UP_MAX_TARGETS+'</b></span>':invTab==='mine'?'<span class="u-total" aria-label="Всего подарков"><b>'+inventory.length+'</b><i class="hrt">'+heartGlyph+'</i></span>':'')+'</div>'+'<div class="u-inv">'+(upMode==='target'?upTargetGrid():invTab==='market'?marketGrid():mineGrid())+'</div></div>';
 const tiktok=()=>{
  const tiers=[
   {views:'10 000',reward:'$50',mark:'<path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/>'},
@@ -311,41 +346,57 @@ const activityHistory=[];
 const activityTime=new Intl.DateTimeFormat('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const activityAmount=new Intl.NumberFormat('ru',{maximumFractionDigits:2});
 const historyGram=value=>activityAmount.format(value)+' GRAM';
-const historyRows=()=>activityHistory.length?'<ol class="history-list">'+activityHistory.map(entry=>{
- const {kind,name,qty,cost,wins,credit,sold,time}=entry;
- const gifts=wins.filter(w=>!w.coin).map(w=>giftTitle(w.slug));
- const result=kind==='upgrade'?(wins.length?'Успех':'Неудача'):'Открытие';
- const title=kind==='upgrade'?'Апгрейд':name+(qty>1?' ×'+qty:'');
- const spend=kind==='upgrade'?'Ставка '+historyGram(cost):cost?'Цена '+historyGram(cost):'Бесплатно';
- const destinations=[
-  credit>0?(sold?'Продано на баланс: ':'На баланс: ')+historyGram(credit):'',
-  gifts.length&&!sold?'В инвентарь: '+gifts.join(', '):''
- ].filter(Boolean);
- return '<li class="history-entry"><div class="history-line"><b>'+title+'</b><time datetime="'+time.toISOString()+'">'+activityTime.format(time)+'</time></div>'
-  +'<p>'+result+' · '+spend+'</p>'
-  +(sold&&gifts.length?'<p>Подарки: '+gifts.join(', ')+'</p>':'')
-  +(destinations.length?destinations.map(text=>'<p class="history-destination">'+text+'</p>').join(''):'<p>Ставка списана</p>')
-  +fairProofButton(entry.proof?.id)+'</li>';
- }).join('')+'</ol>':'<p>Здесь появятся открытия кейсов и результаты апгрейдов.</p>';
+const historyRows=kind=>{
+ const entries=activityHistory.filter(entry=>entry.kind===kind);
+ if(!entries.length){
+  if(kind==='upgrade'&&gameStatus==='loading')return '<p role="status">Загружаем историю…</p>';
+  if(kind==='upgrade'&&gameStatus==='blocked')return '<p>История недоступна. Откройте ChefGift в Telegram или попробуйте позже.</p>';
+  return '<p>'+(kind==='upgrade'?'Здесь появятся результаты твоих апгрейдов.':'Здесь появятся открытия кейсов.')+'</p>';
+ }
+ return '<ol class="history-list">'+entries.map(entry=>{
+  const {kind,name,qty,cost,wins,credit,sold,time}=entry;
+  const gifts=wins.filter(w=>!w.coin).map(w=>giftTitle(w.slug));
+  const result=kind==='upgrade'?(wins.length?'Успех':'Неудача'):'Открытие';
+  const title=kind==='upgrade'?'Апгрейд':name+(qty>1?' ×'+qty:'');
+  const spend=kind==='upgrade'?'Ставка '+historyGram(cost):cost?'Цена '+historyGram(cost):'Бесплатно';
+  const destinations=[
+   credit>0?(sold?'Продано на баланс: ':'На баланс: ')+historyGram(credit):'',
+   gifts.length&&!sold?'В инвентарь: '+gifts.join(', '):''
+  ].filter(Boolean);
+  return '<li class="history-entry"><div class="history-line"><b>'+title+'</b><time datetime="'+time.toISOString()+'">'+activityTime.format(time)+'</time></div>'
+   +'<p>'+result+' · '+spend+'</p>'
+   +(sold&&gifts.length?'<p>Подарки: '+gifts.join(', ')+'</p>':'')
+   +(destinations.length?destinations.map(text=>'<p class="history-destination">'+text+'</p>').join(''):'<p>Ставка списана</p>')
+   +fairProofButton(entry.proof?.id)+'</li>';
+ }).join('')+'</ol>';
+};
+function refreshActivityHistory(){
+ const list=document.querySelector('[data-activity-history]');
+ if(list)list.innerHTML=historyRows(list.dataset.activityHistory);
+}
 const recordActivity=entry=>{
  entry.time=new Date();
  activityHistory.unshift(entry);
  if(activityHistory.length>20)activityHistory.pop();
- const list=document.querySelector('#profile-history');
- if(list)list.innerHTML=historyRows();
+ refreshActivityHistory();
  return entry;
 };
+const upgradeHistory=()=>'<div class="profile-history-page">'
+ +'<div class="profile-history-head"><a href="#profile" aria-label="Назад в профиль">'+backGlyph+'</a><h1>История апгрейдов</h1></div>'
+ +'<section class="profile-card" data-activity-history="upgrade">'+historyRows('upgrade')+'</section></div>';
 const profile=()=>{
  const nextLevel=levelThresholds[level];
  const inventoryPreview=inventory.slice(-6).reverse().map(slug=>'<li title="'+giftTitle(slug)+'">'+art('gifts/'+slug)+'<span class="sr-only">'+giftTitle(slug)+'</span></li>').join('');
  return '<div class="profile-page">'
-  +'<section class="profile-head">'+avatar()+'<div class="profile-identity"><h1>eheot</h1><p class="level-sub"><span class="profile-level">Уровень '+level+'</span><button type="button" class="info-toggle" aria-expanded="false" aria-label="Пороги уровней">'+icon('info')+'</button>'+levelsPop()+'</p></div></section>'
+  +'<section class="profile-head">'+avatar()+'<div class="profile-identity"><h1>Профиль ChefGift</h1><p class="level-sub"><span class="profile-level">Уровень '+level+'</span><button type="button" class="info-toggle" aria-expanded="false" aria-label="Пороги уровней">'+icon('info')+'</button>'+levelsPop()+'</p></div></section>'
   +'<div class="profile-progress"><span>До следующего уровня</span><strong>0 / '+nextLevel+' GRAM</strong>'+chefHats()+'</div>'
   +'<section class="profile-card profile-wallet"><h2>Баланс</h2><div class="profile-balance">'+coin(balance.toFixed(2))+' <span>GRAM</span></div><div class="profile-actions">'+topUpButton(icon('plus')+' Пополнить','cta goldbtn')+(gameOnline()&&gameMode==='standard'&&gameWithdrawalEnabled?'<button type="button" class="cta outline" id="game-withdraw">Вывод</button>':preview('Вывод','cta outline'))+'</div></section>'
   +'<section class="profile-card profile-settings"><h2>Настройки</h2>'+profileToggle('tiktok-mode','ТикТок-режим',tiktokMode)+(tiktokMode?profileToggle('tiktok-boost','Подкрутка для TikTok',tiktokBoost):'')+'</section>'
-  +'<section class="profile-card profile-inventory"><h2>Инвентарь <span>'+inventory.length+'</span></h2>'+(inventoryPreview?'<ul>'+inventoryPreview+'</ul>':'<p>Здесь появятся твои подарки.</p>')+'</section>'
-  +'<section class="profile-card profile-history"><h2>История</h2><div id="profile-history">'+historyRows()+'</div></section>'
-  +'<section class="profile-card profile-referrals"><h2>Рефералы</h2><p>Получай '+numberLabel('10%')+' с депозитов друзей.</p><dl><div><dt>Баланс</dt><dd>0.00 GRAM</dd></div><div><dt>Приглашено</dt><dd>0</dd></div></dl>'+preview('Пригласить друзей','cta quiet')+'</section></div>';
+  +'<section class="profile-card profile-inventory"><h2>Инвентарь <span>'+inventory.length+'</span></h2>'+(inventoryPreview?'<ul>'+inventoryPreview+'</ul>':'<p>Здесь появятся твои подарки.</p>')
+  +(gameOnline()&&gameMode==='standard'&&serverInventory.some(gift=>gift.nftLocked)?'<button type="button" class="cta outline fair-proof" data-nft-progress>Прогресс FREE NFT</button>':'')+'</section>'
+  +'<section class="profile-card profile-history"><a class="profile-setting profile-history-link" href="#upgrade-history"><span>'+icon('boost')+' История апгрейдов</span>'+icon('chev')+'</a>'
+  +'<h2>История кейсов</h2><div data-activity-history="case">'+historyRows('case')+'</div></section>'
+  +'<section class="profile-card profile-referrals"><h2>Рефералы</h2>'+referralMarkup()+'</section></div>';
 };
 const maxLevel=6,level=1;
 const levelThresholds=[0,10,50,100,500,1000];
@@ -454,8 +505,8 @@ const caseTable=key=>{if(lootCache[key])return lootCache[key];const L=LOOT[key]|
  else{const w=powFit(gifts.map(g=>g.v),T);items=gifts.map((g,i)=>({...g,ch:w[i]*100}));}
  if(P>0)items=swapStarCoins(key,items);
  return lootCache[key]=items.sort((x,y)=>y.v-x.v);};
-const caseLoot=()=>{
- const key=curCard()[1],box=gameCatalog?.cases[key];
+const caseLoot=(key=curCard()[1])=>{
+ const box=gameCatalog?.cases[key];
  if(!gameOnline())return caseTable(key);
  if(!box)return [];
  const total=box.rewards.reduce((sum,w)=>sum+w.weight,0);
@@ -473,11 +524,7 @@ const tierVars=(v,s)=>{const [c1,c2,glow]=tierCols(v,s);return '--c1:'+c1+';--c2
 const gemAmt=v=>'<span class="gem-amt">'+fmtAmt(v)+'<span class="coin">'+icon('gram')+'</span><span class="sr-only"> GRAM</span></span>';
 const rwCard=(it,cls='rw',giftLabel=giftFull)=>'<figure class="'+(it.coin?'is-coin ':'')+cls+'" style="'+itemVars(it)+'">'+itemArt(it,true)+'<figcaption><b>'+(it.coin?'На баланс':giftLabel(it.slug))+'</b>'+gemAmt(it.v)+'</figcaption></figure>';
 const caseRewardCard=(it,cls)=>rwCard(it,cls,slug=>giftTitle(slug)+(isStar(slug)?'':' (Random)'));
-const rewardsHtml=items=>'<section class="op-rewards" aria-label="Возможные награды"><div class="op-rw-head"><h2>Возможные награды</h2><span>'+items.length+' '+plAward(items.length)+'</span></div><div class="rw-grid">'+items.map(it=>{
- const premium=tiktokBoostActive()&&Number(curCard()[2])>0?items.filter(w=>!w.coin).slice(0,3):[];
- const chance=premium.length?(premium.includes(it)?100/premium.length:0):it.ch;
- return caseRewardCard(it).replace('<figure ','<figure title="Шанс: '+chance.toLocaleString('ru',{maximumSignificantDigits:4})+'%" ');
- }).join('')+'</div></section>';
+const rewardsHtml=items=>'<section class="op-rewards" aria-label="Возможные награды"><div class="op-rw-head"><h2>Возможные награды</h2><span>'+items.length+' '+plAward(items.length)+'</span></div><div class="rw-grid">'+items.map(it=>caseRewardCard(it)).join('')+'</div></section>';
 const backGlyph='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
 const recordCase=(credit,sold=false)=>{
  const {name,qty,cost,wins}=reveal;
@@ -501,14 +548,21 @@ const showReveal=()=>{
  const coinWin=merged?{...coins[0],v:cTot,m:Math.max(3,...coins.map(w=>w.m))}:coins[0];
  const wins=(coinWin?[...gifts,coinWin]:gifts).sort((x,y)=>y.v-x.v);
  const one=wins.length===1;
- const [,,price]=curCard();let el=document.querySelector('.rv-pop');if(!el){el=document.createElement('div');el.className='rv-pop';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Ваш выигрыш');document.body.append(el);}el.style.setProperty('--rgb',caseTone());el.innerHTML='<div class="rv-card"><p class="rv-kicker">Ваш выигрыш</p>'+(one?'<div class="rv-one"><i class="rv-rays"></i>'+caseRewardCard(wins[0],'rw rw-big')+'</div>':'<div class="rv-grid" data-n="'+wins.length+'">'+wins.map((w,i)=>caseRewardCard(w,'rw rw-mini" data-i="'+i)).join('')+'</div>')+(one?'':'<p class="rv-total">Итого '+gemAmt(reveal.total)+'</p>')+(allC?'<div class="rv-actions one"><button type="button" class="cta rv-sell">Зачислить '+gemAmt(reveal.total)+'</button></div>':'<div class="rv-actions"><button type="button" class="cta rv-sell">Продать за '+gemAmt(reveal.total)+'</button><button type="button" class="cta rv-keep">Забрать</button></div>'+(cTot?'<p class="rv-note">'+gemAmt(cTot)+' монетами — сразу на баланс</p>':''))+(Number(price)&&!caseEnded(curCase)?'<button type="button" class="rv-again">'+icon('refresh')+'<span>Открыть ещё за '+fmtAmt(Number(price)*quantity)+'</span></button>':'')+fairProofButton(reveal.receipt)+'</div>';document.body.classList.add('rv-open');revealFx(el,reveal.wins,Number(price),allC,wins.length);
+ const [,,price]=curCard();let el=document.querySelector('.rv-pop');if(!el){el=document.createElement('div');el.className='rv-pop';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Ваш выигрыш');document.body.append(el);}el.style.setProperty('--rgb',caseTone());el.innerHTML='<div class="rv-card"><p class="rv-kicker">Ваш выигрыш</p>'+(one?'<div class="rv-one"><i class="rv-rays"></i>'+caseRewardCard(wins[0],'rw rw-big')+'</div>':'<div class="rv-grid" data-n="'+wins.length+'">'+wins.map((w,i)=>caseRewardCard(w,'rw rw-mini" data-i="'+i)).join('')+'</div>')+(one?'':'<p class="rv-total">Итого '+gemAmt(reveal.total)+'</p>')+(allC?'<div class="rv-actions one"><button type="button" class="cta rv-sell">Зачислить '+gemAmt(reveal.total)+'</button></div>':'<div class="rv-actions"><button type="button" class="cta rv-sell">Продать за '+gemAmt(reveal.total)+'</button><button type="button" class="cta rv-keep">Забрать</button></div>'+(cTot?'<p class="rv-note">'+gemAmt(cTot)+' монетами — сразу на баланс</p>':''))+(!allC?'<button type="button" class="cta outline rv-upgrade">В апгрейд</button>':'')+(Number(price)&&!caseEnded(curCase)?'<button type="button" class="rv-again">'+icon('refresh')+'<span>Открыть ещё за '+fmtAmt(Number(price)*quantity)+'</span></button>':'')+fairProofButton(reveal.receipt)+'</div>';document.body.classList.add('rv-open');revealFx(el,reveal.wins,Number(price),allC,wins.length);
  if(merged&&!fxRM())mergeRevealCoins(el,coins,cTot);
  const sell=el.querySelector('.rv-sell');
  if(reveal.receipt&&allC)sell.textContent='Готово';
  if(reveal.receipt&&!allC)sell.innerHTML='Продать за '+gemAmt(reveal.total-cTot);
- if(reveal.locked&&!allC)sell.textContent='Продать после депозита';
+ if(reveal.nftLocked){
+  el.setAttribute('aria-label','Приз FREE NFT заблокирован');
+  el.querySelector('.rv-kicker').textContent='Приз FREE NFT заблокирован';
+  sell.textContent=gameNftUnlocked?'Апгрейд · 75%':'Пригласить 6 друзей';
+  el.querySelector('.rv-keep').textContent='Закрыть';
+  el.querySelector('.rv-upgrade')?.remove();
+ }else if(reveal.locked&&!allC)sell.textContent='Продать после депозита';
  sell.onclick=async e=>{
   if(gameBusy)return;
+  if(reveal.nftLocked){if(!startNftUpgrade())void openNftProgress();return;}
   const {receipt,total,locked,held}=reveal;
   if(locked&&!allC){keepWins();closeReveal();render(false);toast('Приз в инвентаре. Продажа и вывод — после депозита от '+unlockTonLabel());openDepositModal(document.querySelector('[data-deposit-open],a[href="#deposit"]')||document.body);return;}
   if(held){closeReveal();render(false);toast(coin(fmtAmt(held))+' зачислятся после депозита от '+unlockTonLabel());return;}
@@ -523,20 +577,34 @@ const showReveal=()=>{
   fxCoinsTo(e.target.closest('button'),allC?7:10);caseSfx.cash();
   closeReveal();syncBalance();render(false);toast((allC?'Зачислено на баланс ':'Продано за ')+coin(fmtAmt(credit)));
  };
- const kp=el.querySelector('.rv-keep');if(kp)kp.onclick=()=>{if(cTot){fxCoinsTo(kp,5);caseSfx.coins(4);}else caseSfx.keep();keepWins();closeReveal();render(false);toast((nGift>1?'Подарки добавлены в инвентарь':'Подарок добавлен в инвентарь')+(cTot?' · на баланс '+coin(fmtAmt(cTot)):''));};
+ const kp=el.querySelector('.rv-keep');if(kp)kp.onclick=()=>{if(reveal.nftLocked){closeReveal();render(false);return;}if(cTot){fxCoinsTo(kp,5);caseSfx.coins(4);}else caseSfx.keep();keepWins();closeReveal();render(false);toast((nGift>1?'Подарки добавлены в инвентарь':'Подарок добавлен в инвентарь')+(cTot?' · на баланс '+coin(fmtAmt(cTot)):''));};
+ const upgradeWin=el.querySelector('.rv-upgrade');
+ if(upgradeWin)upgradeWin.onclick=()=>{
+  if(gameBusy)return;
+  const offset=inventory.length;
+  keepWins();
+  upStake=(reveal.receipt?gifts.map(gift=>serverInventory.findIndex(owned=>owned.id===gift.id)):gifts.map((_,i)=>offset+i))
+   .filter(i=>i>=0).slice(0,UP_MAX_STAKE);
+  upTargets=[];upPct=0;upPreset=null;upResult=null;upMode='target';
+  closeReveal();location.hash='upgrade';
+ };
  const again=el.querySelector('.rv-again');
  if(again)again.onclick=()=>{keepWins();closeReveal();render(false);startSpin(false);};
  el.querySelector('.rv-sell').focus({preventScroll:true});};
 const opening=()=>{
  const card=curCard(),[name,key,price]=card;
  const free=Number(price)===0,claimed=free&&claimedFreeCases.has(key),ended=caseEnded(key);
- const label=ended?'Событие завершилось':claimed?'Уже открыт':free?'Открыть бесплатно':'Открыть за '+coin(fmtAmt(Number(price)*quantity));
+ const nftCase=key==='case-free-gold',nftAvailable=gameOnline()&&gameMode==='standard';
+ const label=nftCase&&!nftAvailable?'Откройте в обычном режиме Telegram':ended?'Событие завершилось':claimed?'Уже открыт':free?'Открыть бесплатно':'Открыть за '+coin(fmtAmt(Number(price)*quantity));
  const quantities=free?'':'<div class="quantity" role="group" aria-label="Количество кейсов">'+[1,2,3,4,5].map(n=>'<button type="button" data-quantity="'+n+'" aria-pressed="'+(n===quantity)+'">'+(tiktokMode?n:'x'+n)+'</button>').join('')+'</div>';
  return uliveHtml('cases')+'<section class="op" style="--rgb:'+caseTone()+'">'
   +'<div class="op-head"><a class="op-back" href="#cases" aria-label="Назад к кейсам">'+backGlyph+'</a><h1>'+name+'</h1>'+(free?'Бесплатно':coin(price))+sndBtn('op-snd')+'</div>'
   +'<div class="op-stage" id="case-stage"><i class="op-rays"></i><img class="op-art" src="'+caseImage(card)+'" alt="Кейс '+name+'"></div>'
-  +quantities+'<div class="op-actions'+(free?' free':'')+'"><button type="button" class="cta op-open" id="spin-btn" '+(claimed||ended?'disabled':'')+'>'+label+'</button>'
-  +(free||ended?'':'<button type="button" class="cta op-fast" id="spin-fast">'+icon('bolt')+'<span>Быстро</span></button>')+'</div></section>'+rewardsHtml(caseLoot());
+  +quantities+'<div class="op-actions'+(free?' free':'')+'"><button type="button" class="cta op-open" id="spin-btn" '+(claimed||ended||nftCase&&!nftAvailable?'disabled':'')+'>'+label+'</button>'
+  +(nftCase&&nftAvailable?
+   (claimed?'<button type="button" class="cta outline" data-nft-progress>Прогресс FREE NFT</button>':'<a class="cta outline" href="https://t.me/ChefGift">Подписаться на @ChefGift</a>')
+    +'<p class="rv-note">Пригласите 6 друзей, затем выиграйте апгрейд приза с шансом 75%. После этого подарок можно продать или вывести.</p>':'')
+  +(free||ended?'':'<button type="button" class="cta op-fast" id="spin-fast">'+icon('bolt')+'<span>Быстро</span></button>')+'</div><div class="fair-entry">'+fairGuideButton(key)+'</div></section>'+rewardsHtml(caseLoot());
 };
 
 // ── Апгрейд по модели Upgrader ─────────────────────────────────────────────
@@ -545,25 +613,32 @@ const opening=()=>{
 // Выигрыш: ставка меняется на цель. Проигрыш: ставка сгорает. Частичного исхода нет.
 // Колесо: зона выигрыша шириной «шанс × 360°»; ролл r∈[0,1) ставит указатель на r×360° от начала зоны,
 // поэтому попадание в зону ⇔ r < шанс. Демо: Math.random в браузере; в проде ролл должен считать сервер (provably fair).
-const UP_RTP=.85,UP_MIN=0.01,UP_MAX=0.8,UP_MAX_STAKE=6,UP_MAX_TARGETS=4;
+const UP_RTP=.85,UP_DISPLAY_RTP=.96,UP_MIN=0.01,UP_MAX=0.8,UP_MAX_STAKE=6,UP_MAX_TARGETS=4;
 const TIKTOK_UP_CHANCE=0.95;
 let upMode='stake',upStake=[],upPct=0,upTargets=[],upPreset=null,upSort='desc',upSpinning=false,upResult=null,upRot=0;
 const plGift=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'подарок':a>=2&&a<=4&&(b<12||b>14)?'подарка':'подарков';};
-const fmtPct=c=>numberLabel((c*100).toFixed(2)+'%');
-const upChTxt=c=>c>UP_MAX?numberLabel('>80%'):c<UP_MIN?numberLabel('<1%'):fmtPct(c);
 const upList=()=>upSort==='desc'?marketSlugs:[...marketSlugs].reverse();
 const upGram=()=>Math.floor(Math.round(balance*100)*upPct/100)/100;
 const upStakeItems=()=>upStake.map(i=>inventory[i]).filter(Boolean);
 const upStakeVal=()=>upStakeItems().reduce((t,s)=>t+(FLOORS[s]||0),0)+upGram();
 const upTargetVal=()=>upTargets.reduce((t,s)=>t+(FLOORS[s]||0),0);
-const upChanceOf=(st,tv)=>st>0&&tv>0?(gameOnline()?gameCatalog.upgradeRtp:UP_RTP)*st/tv:0;
+const upChanceOf=(st,tv)=>activeNftUpgrade()&&st===tv?0.75:st>0&&tv>0?(gameOnline()?gameCatalog.upgradeRtp:UP_RTP)*st/tv:0;
 const upOk=c=>c>=UP_MIN&&c<=UP_MAX;
 const shownUpgradeChance=chance=>tiktokBoostActive()&&upOk(chance)?TIKTOK_UP_CHANCE:chance;
+const fmtPct=c=>numberLabel((c*100).toFixed(2)+'%');
+const upChTxt=c=>c>UP_MAX?numberLabel('>90%'):c<UP_MIN?numberLabel('<1%'):fmtPct(upDisplayChance(c));
+// Витрина показывает шанс как при RTP 96% (×2 → 48%), реальный бросок остаётся на RTP 85%.
+const upDisplayChance=chance=>{
+ if(!(chance>0))return 0;
+ if(activeNftUpgrade())return chance;
+ if(tiktokBoostActive()&&upOk(chance))return TIKTOK_UP_CHANCE;
+ return Math.min(1,chance*UP_DISPLAY_RTP/(gameOnline()?gameCatalog.upgradeRtp:UP_RTP));
+};
 function upRoll(chance){
  const roll=Math.random();
  return {roll,win:roll<shownUpgradeChance(chance)};
 }
-const upWhy=c=>numberLabel(c>UP_MAX?'Шанс выше 80% — выберите подарок дороже':'Шанс ниже 1% — цель слишком дорогая');
+const upWhy=c=>c>UP_MAX?'Выберите подарок дороже':'Цель слишком дорогая для этой ставки';
 const upReady=()=>{const st=upStakeVal(),tv=upTargetVal();return !upSpinning&&st>0&&tv>0&&upOk(upChanceOf(st,tv));};
 const upTouch=()=>{upResult=null;upRot=Math.ceil(upRot/360-1e-9)*360;};
 // Короткие аудиосэмплы для кейсов и апгрейда.
@@ -740,9 +815,9 @@ const revealFx=(el,wins,P,allC,n)=>{const lvl=Math.max(...wins.map(w=>fxLvl(w,P)
   if(allC)fxBurst(x,y,{n:lvl?26:12,cls:'fx-cn',dist:[60,lvl?190:120],size:[12,20],dur:[1000,1400],cols:['#38b6ff']});
   else fxBurst(x,y,{n:lvl?30:14,cols:['#ffd371','#fff','rgb('+caseTone()+')'],dist:[90,210]});
   if(lvl>=2)fxConfetti(80,['#ffd371','#ffffff','#7cc8ff','#ff7ab6','rgb('+caseTone()+')']);},n>1?n*80+140:260);};
-// Пресеты: ×N — цель ≈ ставка × N; X% — цель с шансом ≈ X%. Берём один подарок с ближайшей ценой в допустимом диапазоне шанса.
+// Пресеты: ×N — цель ≈ ставка × N; X% — цель с витринным шансом ≈ X%. Берём один подарок с ближайшей ценой в допустимом диапазоне шанса.
 const upPick=want=>{const st=upStakeVal();let best=null,bd=Infinity;for(const s of marketSlugs){if(!upOk(upChanceOf(st,FLOORS[s])))continue;const d=Math.abs(Math.log(FLOORS[s]/want));if(d<bd){bd=d;best=s;}}return best;};
-const upApplyPreset=()=>{if(upPreset===null)return;const p=targetStrip[upPreset][1],st=upStakeVal();if(!st){upTargets=[];toast('Сначала выберите подарки или GRAM для ставки');return;}const s=upPick(p.m?st*p.m:UP_RTP*st/p.c);upTargets=s?[s]:[];if(!s)toast('Нет подходящего подарка для этой ставки');};
+const upApplyPreset=()=>{if(upPreset===null)return;const p=targetStrip[upPreset][1],st=upStakeVal();if(!st){upTargets=[];toast('Сначала выберите подарки или GRAM для ставки');return;}const s=upPick(p.m?st*p.m:UP_DISPLAY_RTP*st/p.c);upTargets=s?[s]:[];if(!s)toast('Нет подходящего подарка для этой ставки');};
 // Кольцо с зоной выигрыша неподвижно (зона по центру внизу: 0% внизу, 100% — полный круг); вращается только стрелка.
 // Бросок r ∈ [0,1): стрелка останавливается на угле «начало зоны + r × 360°», поэтому попадание в зону ⇔ r < шанс.
 const upArcCss=z=>'stroke-dasharray:'+(z*360).toFixed(2)+' 360;transform:rotate('+(90-z*180).toFixed(2)+'deg)';
@@ -755,27 +830,22 @@ const upWheelSvg=z=>{const e=z>0&&z<1;
  +'<line class="u-edge" x1="100" y1="34" x2="100" y2="10" style="'+upEdgeCss(180-z*180,e)+'"/><line class="u-edge" x1="100" y1="34" x2="100" y2="10" style="'+upEdgeCss(180+z*180,e)+'"/>'
  +'<circle cx="100" cy="100" r="89.5" fill="none" stroke="#0000007a" stroke-width="1.5"/><circle cx="100" cy="100" r="66.5" fill="none" stroke="#0000007a" stroke-width="1.5"/><circle cx="100" cy="100" r="62" fill="none" stroke="#ffffff12" stroke-width="1"/></svg>';};
 const upNeedle=()=>'<div class="u-needle" id="u-needle" data-rot="'+upRot+'" style="transform:rotate('+upRot+'deg)"><span class="u-trail"></span><svg class="u-arm" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="u-nd-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffcf5a"/><stop offset="1" stop-color="#b8670c"/></linearGradient><linearGradient id="u-nd-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0fff5"/><stop offset=".45" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient><linearGradient id="u-nd-bad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe4e4"/><stop offset=".45" stop-color="#ff7a7a"/><stop offset="1" stop-color="#a51d1d"/></linearGradient></defs><path class="u-arm-body" d="M96.8 52 93.4 26 100 5l6.6 21-3.4 26Z"/><path class="u-arm-line" d="M100 50V11"/><circle class="u-arm-dot" cx="100" cy="13" r="1.9"/></svg></div>';
-const upRollTxt=r=>(Math.floor(r*1e4)/100).toFixed(2);
 const upView=()=>{const st=upStakeVal(),tv=upTargetVal(),has=st>0&&tv>0,R=upResult,base=upChanceOf(st,tv),c=R?R.c:shownUpgradeChance(base),z=R||has?Math.min(c,1):0;
  const state=R?(R.win?' win':' lose'):upSpinning?' spin':has&&!upOk(base)?' bad':'';
- const head=R?(R.win?'Успех!':'Мимо'):has?fmtPct(c):fmtPct(0);
- const sub=R?upRollTxt(R.roll)+(R.win?' &lt; ':' ≥ ')+(c*100).toFixed(2):has?numberLabel('×'+(tv/st).toFixed(2))+' · шанс':'Шанс апгрейда';
- const label=R?head+': выпало '+upRollTxt(R.roll)+', нужно меньше '+(c*100).toFixed(2):head+', '+sub;
+ const head=R?(R.win?'Успех!':'Мимо'):has?fmtPct(upDisplayChance(c)):'Апгрейд';
+ const sub=R?'Результат':activeNftUpgrade()?'FREE NFT':has?'×'+(tv/st).toFixed(2):'Выберите подарки';
+ const label=head+', '+sub;
  const thumb=R?R.slug:upTargets.length?[...upTargets].sort((a,b)=>FLOORS[b]-FLOORS[a])[0]:'';
- return {c,z,state,head,sub,label,thumb,pct:!R&&has?c*100:null};};
+ return {c,z,state,head,sub,label,thumb};};
 const upThumb=s=>s?'<img class="u-hub-img" src="media/gifts/'+s+'.webp" alt="">':'';
 const upSndBtn=()=>'<button type="button" class="u-snd'+(upSnd?' on':'')+'" aria-pressed="'+upSnd+'" aria-label="Звук">'+icon(upSnd?'snd':'mute')+'</button>';
 const upDial=()=>{const v=upView();
- return '<div class="dial'+v.state+'" id="u-dial" data-pct="'+(v.pct===null?'':v.pct)+'"><span class="dial-mark top">'+numberLabel('100%')+'</span><span class="dial-mark left">'+numberLabel('50%')+'</span><span class="dial-mark right">'+numberLabel('50%')+'</span>'+upSndBtn()+'<div class="ring u-wh" role="img" aria-label="'+v.label+'"><div class="u-wheel" id="u-wheel">'+upWheelSvg(v.z)+'</div>'+upNeedle()+'<div class="u-hub" data-thumb="'+v.thumb+'">'+upThumb(v.thumb)+'<strong>'+v.head+'</strong><small>'+v.sub+'</small></div></div><span class="dial-mark bottom">'+numberLabel('0%')+'</span></div>';};
-// Обновление колеса на месте: зона плавно растёт/сжимается, число шанса «докручивается», стрелка возвращается наверх.
-const upTween=(el,a,b)=>{const t0=performance.now(),D=380,f=t=>{if(!el.isConnected||el.dataset.to!==String(b))return;const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmtPct((a+(b-a)*e)/100);if(k<1)requestAnimationFrame(f);};el.dataset.to=String(b);requestAnimationFrame(f);};
+ return '<div class="dial'+v.state+'" id="u-dial">'+upSndBtn()+'<div class="ring u-wh" role="img" aria-label="'+v.label+'"><div class="u-wheel" id="u-wheel">'+upWheelSvg(v.z)+'</div>'+upNeedle()+'<div class="u-hub" data-thumb="'+v.thumb+'">'+upThumb(v.thumb)+'<strong>'+v.head+'</strong><small>'+v.sub+'</small></div></div></div>';};
 const upPatch=()=>{const d=screen.querySelector('#u-dial');if(!d||upSpinning)return false;const v=upView(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,e=v.z>0&&v.z<1;
  d.className='dial'+v.state;d.querySelector('.ring').setAttribute('aria-label',v.label);
  d.querySelector('.u-arc').style.cssText=upArcCss(v.z);const [e1,e2]=d.querySelectorAll('.u-edge');e1.style.cssText=upEdgeCss(180-v.z*180,e);e2.style.cssText=upEdgeCss(180+v.z*180,e);
  const hub=d.querySelector('.u-hub');if(hub.dataset.thumb!==v.thumb){hub.querySelector('.u-hub-img')?.remove();if(v.thumb)hub.insertAdjacentHTML('afterbegin',upThumb(v.thumb));hub.dataset.thumb=v.thumb;}
- const strong=hub.querySelector('strong'),prev=d.dataset.pct===''?NaN:Number(d.dataset.pct);hub.querySelector('small').innerHTML=v.sub;
- if(v.pct!==null&&!rm&&prev>=0&&Math.abs(prev-v.pct)>.004)upTween(strong,prev,v.pct);else{strong.dataset.to='';strong.textContent=v.head;}
- d.dataset.pct=v.pct===null?'':v.pct;
+ hub.querySelector('small').textContent=v.sub;hub.querySelector('strong').textContent=v.head;
  const nd=d.querySelector('#u-needle'),from=Number(nd.dataset.rot)||0;
  if(from!==upRot){nd.getAnimations().forEach(x=>x.cancel());nd.style.transform='rotate('+upRot+'deg)';nd.dataset.rot=upRot;if(!rm)nd.animate([{transform:'rotate('+from+'deg)'},{transform:'rotate('+upRot+'deg)'}],{duration:700,easing:'cubic-bezier(.3,.7,.2,1)'});}
  return true;};
@@ -792,20 +862,20 @@ const upPod=key=>{const stake=key==='gift',list=stake?upStakeItems():upTargets,g
  const body=filled?'<div class="pod-stack" data-n="'+(list.length?Math.min(list.length,3):1)+'">'+(list.length?list.slice(0,3).map(s=>'<img src="media/gifts/'+s+'.webp" alt="">').join(''):'<span class="pod-gram">'+icon('gram')+'</span>')+'</div><p><b>'+name+'</b>'+coin(fmtAmt(val))+'</p>':art(stake?'pod-gift-v3':'pod-boost-v3','',true)+'<p>'+(stake?'Выберите подарки для использования':'Выберите подарки для буста')+'</p>';
  return '<article class="pod'+(filled?' picked':'')+(on?' on':'')+'" data-pod="'+key+'" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="'+(stake?'Ставка':'Цель')+(filled?': '+name+', '+fmtAmt(val)+' GRAM':'')+'">'+body+'</article>';};
 const upHead=()=>upDial()+'<div class="upgrade-pair" id="u-pair">'+upPod('gift')+upPod('boost')+'</div>';
-const upStakeRow=()=>{const g=upGram();return '<div class="stake"><div><small>Ставка</small><span id="u-stake-amt">'+coin(fmtAmt(upStakeVal()))+'</span></div><input class="track" id="u-gram" type="range" min="0" max="100" step="1" value="'+upPct+'" style="--p:'+upPct+'%" aria-label="GRAM из баланса в ставку" aria-valuetext="'+numberLabel(upPct+'%')+' баланса, '+fmtAmt(g)+' GRAM"'+(upSpinning?' disabled':'')+'><span class="percent" id="u-pct">'+numberLabel(upPct+'%')+'</span></div>';};
-const upCtrl=()=>'<div class="u-boostrow"><button type="button" class="u-bolt'+(fastBoost?' on':'')+'" aria-pressed="'+fastBoost+'" aria-label="Быстрый буст">'+icon('bolt')+'</button><button type="button" id="u-go" class="cta '+(upReady()?'goldbtn':'graybtn')+'"'+(upSpinning?' disabled':'')+'>'+(upSpinning?'Крутим…':'Забустить')+'</button></div><div class="targets" role="group" aria-label="Выберите цель"><small>Выберите цель</small><div class="target-row">'+targetStrip.map(([label,p],i)=>'<button type="button" class="seg'+(p.c===.35?' p':p.c===.55?' g':p.c===.75?' gr':'')+'" data-upreset="'+i+'" aria-pressed="'+(upPreset===i)+'">'+numberLabel(label)+'</button>').join('')+'</div></div>';
+const upStakeRow=()=>{const g=upGram();return '<div class="stake"><div><small>Ставка</small><span id="u-stake-amt">'+coin(fmtAmt(upStakeVal()))+'</span></div><input class="track" id="u-gram" type="range" min="0" max="100" step="1" value="'+upPct+'" style="--p:'+upPct+'%" aria-label="GRAM из баланса в ставку" aria-valuetext="'+numberLabel(upPct+'%')+' баланса, '+fmtAmt(g)+' GRAM"'+(upSpinning||activeNftUpgrade()?' disabled':'')+'><span class="percent" id="u-pct">'+numberLabel(upPct+'%')+'</span></div>';};
+const upCtrl=()=>activeNftUpgrade()?'<p class="rv-note">Чтобы вывести приз, выиграйте апгрейд. Шанс 75%. При проигрыше подарок сгорит.</p><div class="u-boostrow"><button type="button" id="u-go" class="cta goldbtn"'+(upSpinning?' disabled':'')+'>'+(upSpinning?'Крутим…':'Апгрейд · 75%')+'</button><button type="button" class="cta outline" data-nft-upgrade-cancel>Отложить</button></div>':'<div class="u-boostrow"><button type="button" class="u-bolt'+(fastBoost?' on':'')+'" aria-pressed="'+fastBoost+'" aria-label="Быстрый буст">'+icon('bolt')+'</button><button type="button" id="u-go" class="cta '+(upReady()?'goldbtn':'graybtn')+'"'+(upSpinning?' disabled':'')+'>'+(upSpinning?'Крутим…':'Забустить')+'</button></div><div class="targets" role="group" aria-label="Выберите цель"><small>Выберите цель</small><div class="target-row">'+targetStrip.map(([label,p],i)=>'<button type="button" class="seg'+(p.c===.35?' p':p.c===.55?' g':p.c===.75?' gr':'')+'" data-upreset="'+i+'" aria-pressed="'+(upPreset===i)+'">'+numberLabel(label)+'</button>').join('')+'</div></div>';
 const upOwnedCard=(s,i)=>{const v=FLOORS[s]||0,sel=upStake.includes(i),[c1,c2,glow]=tierCols(v,s);return '<figure class="u-card u-pick'+(sel?' sel':'')+'" data-idx="'+i+'" tabindex="0" role="button" aria-pressed="'+sel+'" aria-label="'+giftTitle(s)+', '+fmtAmt(v)+' GRAM" style="--c1:'+c1+';--c2:'+c2+';--glow:'+glow+'"><span class="badge">'+coin(fmtAmt(v))+'</span>'+art('gifts/'+s)+'<figcaption>'+giftTitle(s)+'</figcaption></figure>';};
 const upOwned=()=>inventory.map((s,i)=>[s,i]).sort((a,b)=>((FLOORS[b[0]]||0)-(FLOORS[a[0]]||0))*(upSort==='desc'?1:-1)).map(([s,i])=>upOwnedCard(s,i)).join('');
 // Шанс и множитель на карточке — с учётом уже выбранных целей (для невыбранной: «если добавить её»).
 const upTargetCardState=(s,stake,target)=>{
  const selected=upTargets.includes(s),total=target+(selected?0:FLOORS[s]);
  const chance=upChanceOf(stake,total),multiplier=stake>0?total/stake:0;
- const chanceText=stake>0?'шанс '+(upOk(chance)?fmtPct(shownUpgradeChance(chance)):upChTxt(chance)):'';
+ const chanceText=stake>0?'шанс '+(upOk(chance)?fmtPct(upDisplayChance(chance)):upChTxt(chance)):'';
  return {
   selected,
   locked:!selected&&stake>0&&!upOk(chance),
   multiplier:stake>0?numberLabel('×'+(multiplier>=100?Math.round(multiplier):multiplier.toFixed(multiplier>=10?1:2))):'',
-  chanceText:chanceText||(isStar(s)?'':'Random'),
+  chanceText:chanceText||'Random',
   label:giftTitle(s)+', '+fmtAmt(FLOORS[s])+' GRAM'+(chanceText?', '+chanceText:'')
  };
 };
@@ -834,7 +904,7 @@ function updateTargetCards(){
   if(chance.textContent!==state.chanceText)chance.textContent=state.chanceText;
  }
 }
-const upTargetGrid=()=>'<div class="u-market-note"><span>Желаемые подарки</span><span class="u-note-r">до '+UP_MAX_TARGETS+' шт. · шанс '+numberLabel('1–80%')+'</span></div>'+marketSlider(upList(),upTPages)+'<p class="u-none" hidden>Ничего не найдено</p>';
+const upTargetGrid=()=>'<div class="u-market-note"><span>Желаемые подарки</span><span class="u-note-r">до '+UP_MAX_TARGETS+' шт. · шанс '+numberLabel('1–90%')+'</span></div>'+marketSlider(upList(),upTPages)+'<p class="u-none" hidden>Ничего не найдено</p>';
 const upRefresh=()=>{const h=screen.querySelector('#u-head');if(!h)return;const pr=h.querySelector('#u-pair');if(pr&&upPatch())pr.innerHTML=upPod('gift')+upPod('boost');else h.innerHTML=upHead();const c=screen.querySelector('#u-ctrl');if(c)c.innerHTML=upCtrl();
  const a=screen.querySelector('#u-stake-amt');if(a)a.innerHTML=coin(fmtAmt(upStakeVal()));
  const r=screen.querySelector('#u-gram');if(r){r.value=upPct;r.style.setProperty('--p',upPct+'%');r.disabled=upSpinning;r.setAttribute('aria-valuetext',numberLabel(upPct+'%')+' баланса, '+fmtAmt(upGram())+' GRAM');}
@@ -843,9 +913,9 @@ const upRefresh=()=>{const h=screen.querySelector('#u-head');if(!h)return;const 
  screen.querySelectorAll('.u-pick').forEach(el=>{const sel=upStake.includes(Number(el.dataset.idx));el.classList.toggle('sel',sel);el.setAttribute('aria-pressed',String(sel));});
  const tot=screen.querySelector('.u-total b');if(tot&&upMode==='target')tot.textContent=upTargets.length+'/'+UP_MAX_TARGETS;};
 const closeUpWin=()=>{const el=document.querySelector('.rv-pop.up-win');if(el){el.remove();document.body.classList.remove('rv-open');}};
-const showUpWin=(targets,tv,c,from,entry,receipt)=>{const wins=targets.map(s=>({slug:s,v:FLOORS[s]})).sort((a,b)=>b.v-a.v),one=wins.length===1;closeUpWin();
+const showUpWin=(targets,tv,c,from,entry,receipt,nftUpgrade)=>{const wins=targets.map(s=>({slug:s,v:FLOORS[s]})).sort((a,b)=>b.v-a.v),one=wins.length===1;closeUpWin();
  const el=document.createElement('div');el.className='rv-pop up-win';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Апгрейд удался');el.style.setProperty('--rgb','74,222,128');
- el.innerHTML='<div class="rv-card"><p class="rv-kicker">Апгрейд удался · шанс '+fmtPct(c)+'</p>'+(one?'<div class="rv-one"><i class="rv-rays"></i>'+rwCard(wins[0],'rw rw-big')+'</div>':'<div class="rv-grid" data-n="'+wins.length+'">'+wins.map((w,i)=>rwCard(w,'rw rw-mini" data-i="'+i)).join('')+'</div><p class="rv-total">Итого '+gemAmt(tv)+'</p>')+'<div class="rv-actions"><button type="button" class="cta rv-sell">Продать за '+gemAmt(tv)+'</button><button type="button" class="cta rv-keep">Забрать</button></div>'+fairProofButton(receipt)+'</div>';
+ el.innerHTML='<div class="rv-card"><p class="rv-kicker">Апгрейд удался · шанс '+fmtPct(nftUpgrade?c:upDisplayChance(c))+'</p>'+(one?'<div class="rv-one"><i class="rv-rays"></i>'+rwCard(wins[0],'rw rw-big')+'</div>':'<div class="rv-grid" data-n="'+wins.length+'">'+wins.map((w,i)=>rwCard(w,'rw rw-mini" data-i="'+i)).join('')+'</div><p class="rv-total">Итого '+gemAmt(tv)+'</p>')+'<div class="rv-actions"><button type="button" class="cta rv-sell">Продать за '+gemAmt(tv)+'</button><button type="button" class="cta rv-keep">Забрать</button></div>'+fairProofButton(receipt)+'</div>';
  document.body.append(el);document.body.classList.add('rv-open');
  el.querySelector('.rv-sell').onclick=async e=>{
   if(gameBusy)return;
@@ -863,11 +933,17 @@ const upGo=async()=>{if(upSpinning||!gameGuard())return;const st=upStakeVal(),tv
  if(!st){toast('Выберите подарки или GRAM для ставки');return;}
  if(!tv){toast('Выберите желаемый подарок');if(upMode!=='target'){upMode='target';render(false);}return;}
  if(!upOk(c)){toast(upWhy(c));return;}
- const gram=upGram(),idx=[...upStake],targets=[...upTargets];
+ const gram=upGram(),idx=[...upStake],targets=[...upTargets],nftUpgrade=Boolean(activeNftUpgrade());
  upSpinning=true;
  let receipt=null;
  if(gameOnline()){
-  receipt=await gameAction('upgrade',{stake:Math.round(gram*100),items:idx.map(index=>serverInventory[index].id),targets,
+  const items=idx.map(index=>serverInventory[index]?.id);
+  if(items.some(id=>!id)){
+   upSpinning=false;
+   toast('Список подарков изменился. Выберите ставку заново.');
+   return;
+  }
+  receipt=await gameAction('upgrade',{stake:Math.round(gram*100),items,targets,
    ...(gameMode==='demo'?{boost:tiktokBoostActive()}:{})});
   if(!receipt){upSpinning=false;return;}
   c=receipt.chance;
@@ -892,28 +968,30 @@ const upGo=async()=>{if(upSpinning||!gameGuard())return;const st=upStakeVal(),tv
   const entry=receipt?null:recordActivity({kind:'upgrade',cost:st,wins:win?targets.map(slug=>({slug})):[],credit:0,sold:false});
   upStake=[];upPct=0;upSpinning=false;upRot=upRot%360;document.body.classList.remove('up-busy');upHap(win?'win':'lose');upResult={win,c,roll,slug:[...targets].sort((a,b)=>FLOORS[b]-FLOORS[a])[0]};
   if(win){upTargets=[];upPreset=null;uliveTick('upgrade',{id:++uliveSeq,s:[...targets].sort((a,b)=>FLOORS[b]-FLOORS[a])[0],v:tv,ch:Math.max(1,Math.round(c*100))});}
-  if(document.body.dataset.page==='upgrade'){upSfx[win?'win':'lose']();render(false);if(win)showUpWin(targets,tv,c,from,entry,receipt?.id);else toast('Мимо — ставка '+coin(fmtAmt(st))+' сгорела');}
+  if(document.body.dataset.page==='upgrade'){upSfx[win?'win':'lose']();render(false);if(win)showUpWin(targets,tv,c,from,entry,receipt?.id,nftUpgrade);else toast('Мимо — ставка '+coin(fmtAmt(st))+' сгорела');}
   else toast(win?'Апгрейд удался — '+giftTitle(targets[0])+' в инвентаре':'Апгрейд не удался');
  },dur*1000+120);};
 
 const offlineModes={standard:{balance:0,inventory:[],claims:[],history:[]},demo:{balance:0,inventory:[],claims:[],history:[]}};
-const views={cases,opening,tournament,upgrade,tiktok,profile,deposit:depositPage};
+const views={cases,opening,tournament,upgrade,tiktok,profile,'upgrade-history':upgradeHistory,deposit:depositPage};
 const screen=document.querySelector('#screen');
 // Апгрейд: обработчики регистрируются раньше общих и перехватывают свои элементы.
-screen.addEventListener('click',e=>{if(document.body.dataset.page!=='upgrade')return;const t=e.target.closest('[data-upmode],[data-pod],[data-upreset],#u-go,#u-sort,.u-bolt,.u-snd,.u-pick,.u-tcard');if(!t)return;e.stopImmediatePropagation();
+screen.addEventListener('click',e=>{if(document.body.dataset.page!=='upgrade')return;const t=e.target.closest('[data-upmode],[data-pod],[data-upreset],[data-nft-upgrade-cancel],#u-go,#u-sort,.u-bolt,.u-snd,.u-pick,.u-tcard');if(!t)return;e.stopImmediatePropagation();
  if(t.matches('.u-snd')){sndToggle(t);return;}
  if(upSpinning)return;
  if(t.matches('#u-go')){upGo();return;}
+ if(t.matches('[data-nft-upgrade-cancel]')){upStake=[];upTargets=[];upTouch();render(false);return;}
+ if(activeNftUpgrade())return;
  if(t.matches('.u-bolt')){fastBoost=!fastBoost;t.classList.toggle('on',fastBoost);t.setAttribute('aria-pressed',String(fastBoost));return;}
  if(t.matches('[data-upmode],[data-pod]')){const m=t.dataset.upmode||(t.dataset.pod==='gift'?'stake':'target');if(m!==upMode){upMode=m;render(false);}if(t.dataset.pod)screen.querySelector('.u-seg2')?.scrollIntoView({behavior:'smooth',block:'start'});else screen.querySelector('[data-upmode="'+m+'"]')?.focus({preventScroll:true});return;}
  if(t.matches('#u-sort')){upSort=upSort==='desc'?'asc':'desc';render(false);screen.querySelector('#u-sort')?.focus({preventScroll:true});return;}
  if(t.matches('[data-upreset]')){const i=Number(t.dataset.upreset);upTouch();upPreset=upPreset===i?null:i;if(upPreset!==null)upApplyPreset();upRefresh();screen.querySelector('[data-upreset="'+i+'"]')?.focus({preventScroll:true});return;}
- if(t.matches('.u-pick')){const i=Number(t.dataset.idx),k=upStake.indexOf(i);if(k>=0)upStake.splice(k,1);else{if(upStake.length>=UP_MAX_STAKE){toast('В ставку можно положить до '+UP_MAX_STAKE+' подарков');return;}upStake.push(i);}upTouch();upPreset=null;upRefresh();return;}
+ if(t.matches('.u-pick')){const i=Number(t.dataset.idx),k=upStake.indexOf(i);if(serverInventory[i]?.nftLocked){if(!startNftUpgrade(serverInventory[i]))void openNftProgress();return;}if(k>=0)upStake.splice(k,1);else{if(upStake.length>=UP_MAX_STAKE){toast('В ставку можно положить до '+UP_MAX_STAKE+' подарков');return;}upStake.push(i);}upTouch();upPreset=null;upRefresh();return;}
  if(t.matches('.u-tcard')){const s=t.dataset.tslug,k=upTargets.indexOf(s);if(k>=0)upTargets.splice(k,1);else{if(upTargets.length>=UP_MAX_TARGETS){toast('Можно выбрать до '+UP_MAX_TARGETS+' подарков');return;}const st=upStakeVal(),nc=upChanceOf(st,upTargetVal()+FLOORS[s]);if(st>0&&!upOk(nc)){toast(upWhy(nc));return;}upTargets.push(s);}upTouch();upPreset=null;upRefresh();return;}
 });
 screen.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-pod],.u-pick,.u-tcard');if(!t||document.body.dataset.page!=='upgrade')return;e.preventDefault();e.stopImmediatePropagation();t.click();});
 screen.addEventListener('input',e=>{if(document.body.dataset.page!=='upgrade')return;
- if(e.target.id==='u-gram'){e.stopImmediatePropagation();if(upSpinning)return;upPct=Number(e.target.value);upTouch();upPreset=null;upRefresh();return;}
+ if(e.target.id==='u-gram'){e.stopImmediatePropagation();if(upSpinning||activeNftUpgrade()){e.target.value=upPct;return;}upPct=Number(e.target.value);upTouch();upPreset=null;upRefresh();return;}
  if(e.target.id==='u-search'&&upMode==='target'){e.stopImmediatePropagation();const q=e.target.value.trim().toLowerCase();const list=q?upList().filter(s=>giftTitle(s).toLowerCase().includes(q)):upList();const sl=screen.querySelector('#u-market-slider');if(sl){sl.innerHTML=upTPages(list);sl.scrollLeft=0;updateMarketNav();}const nav=screen.querySelector('.u-market-nav');if(nav)nav.style.display=list.length?'':'none';const none=screen.querySelector('.u-none');if(none)none.hidden=list.length>0;}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.rv-pop.up-win'))document.querySelector('.up-win .rv-keep')?.click();});
 const updateMarketNav=()=>{const sl=screen.querySelector('#u-market-slider');if(!sl)return;const pages=sl.querySelectorAll('.u-market-page');const step=sl.clientWidth+8;const i=step?Math.round(sl.scrollLeft/step):0;const label=screen.querySelector('#u-market-page');if(label)label.textContent=pages.length?(i+1)+' / '+pages.length:'0 / 0';const prev=screen.querySelector('[data-market-prev]');const next=screen.querySelector('[data-market-next]');if(prev)prev.disabled=i<=0;if(next)next.disabled=!pages.length||i>=pages.length-1;};
@@ -990,7 +1068,7 @@ const dockLinks=[...dock.querySelectorAll('a')];
 
 const tabImages={
  cases:[...freeCases.map(caseImage),webp('free-helmet')],
- tournament:['podium-winter','garland-winter','tree-winter','player-first','player-third','player-fourth','gifts/santahat'].map(webp),
+ tournament:['podium-winter','garland-chefgift-winter','tree-winter','player-first','player-third','player-fourth','gifts/santahat'].map(webp),
  upgrade:['pod-gift-v3','pod-boost-v3'].map(webp),
  tiktok:[webp('tiktok-banner')],
  profile:[webp('avatar')]
@@ -1049,7 +1127,7 @@ async function preloadMedia(){
 }
 
 function updateDock(page){
- const tab=page==='opening'?'cases':page==='deposit'?'profile':page;
+ const tab=page==='opening'?'cases':(page==='deposit'||page==='upgrade-history')?'profile':page;
  const index=sections.findIndex(([slug])=>slug===tab);
  const active=dockLinks[index];
  if(active.hasAttribute('aria-current'))return;
@@ -1093,9 +1171,9 @@ function render(reset=true){
  inactiveScreenImages.delete(page);
  document.body.dataset.page=page;
  screen.toggleAttribute('data-returning',isReturning);
- const header='<a class="desktop-brand" href="#cases" aria-label="ChefGift — кейсы">'+art('logo')+'</a><span class="online">'+(gameStatus==='sandbox'||tiktokMode?'':gameOnline()?'ChefGift':icon('users')+48)+'</span><button type="button" class="tg-fullscreen-retry">На весь экран</button>'+(['profile','deposit'].includes(page)?'':'<div class="top-right">'+coin(balance.toFixed(2))+walletActions()+'</div>');
+ const header='<span class="online">'+presenceMarkup()+'</span><a class="desktop-brand" href="#cases" aria-label="ChefGift — кейсы">'+art('logo')+'</a><button type="button" class="tg-fullscreen-retry">На весь экран</button>'+(['profile','deposit','upgrade-history'].includes(page)?'':'<div class="top-right">'+coin(balance.toFixed(2))+walletActions()+'</div>');
  replaceScreenMarkup(topBar,header,takeLoadedImages(topBar));
- document.title=(page==='opening'?curCard()[0]:page==='deposit'?'Пополнение':sections.find(([slug])=>slug===page)[2])+' — ChefGift';
+ document.title=(page==='opening'?curCard()[0]:page==='deposit'?'Пополнение':page==='upgrade-history'?'История апгрейдов':sections.find(([slug])=>slug===page)[2])+' — ChefGift';
  replaceScreenMarkup(screen,views[page](),loaded);
  if(page==='deposit')initDepositPage();
  if(page==='upgrade'&&(upMode==='target'||invTab==='market')){
